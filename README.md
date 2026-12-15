@@ -27,13 +27,6 @@ Current build status
         <table>
           <thead><tr><th>Variant</th><th>Status</th></tr></thead>
           <tbody><tr>
-              <td>osx_64_python3.10.____cpython</td>
-              <td>
-                <a href="https://dev.azure.com/astrorama/feedstock-builds/_build/latest?definitionId=1&branchName=main">
-                  <img src="https://dev.azure.com/astrorama/feedstock-builds/_apis/build/status/elements-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_python3.10.____cpython" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
               <td>osx_64_python3.11.____cpython</td>
               <td>
                 <a href="https://dev.azure.com/astrorama/feedstock-builds/_build/latest?definitionId=1&branchName=main">
@@ -52,6 +45,13 @@ Current build status
               <td>
                 <a href="https://dev.azure.com/astrorama/feedstock-builds/_build/latest?definitionId=1&branchName=main">
                   <img src="https://dev.azure.com/astrorama/feedstock-builds/_apis/build/status/elements-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_python3.13.____cp313" alt="variant">
+                </a>
+              </td>
+            </tr><tr>
+              <td>osx_64_python3.14.____cp314</td>
+              <td>
+                <a href="https://dev.azure.com/astrorama/feedstock-builds/_build/latest?definitionId=1&branchName=main">
+                  <img src="https://dev.azure.com/astrorama/feedstock-builds/_apis/build/status/elements-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_python3.14.____cp314" alt="variant">
                 </a>
               </td>
             </tr>
@@ -79,31 +79,73 @@ conda config --add channels astrorama
 conda config --set channel_priority strict
 ```
 
-Once the `astrorama` channel has been enabled, `elements` can be installed with `conda`:
+How to use
+----------
+
+<details>
+<summary>With conda</summary>
 
 ```
 conda install elements
 ```
 
-or with `mamba`:
+</details>
+
+<details>
+<summary>With mamba</summary>
 
 ```
 mamba install elements
 ```
 
-It is possible to list all of the versions of `elements` available on your platform with `conda`:
+</details>
+
+<details>
+<summary>With pixi</summary>
+
+```
+# for adding to your local project
+pixi add elements
+# for installing globally
+pixi global install elements
+```
+
+</details>
+
+Search package versions
+-----------------------
+
+It is possible to list all of the versions of `elements` available on your platform:
+
+<details>
+<summary>With conda</summary>
 
 ```
 conda search elements --channel astrorama
 ```
 
-or with `mamba`:
+</details>
+
+<details>
+<summary>With mamba</summary>
 
 ```
 mamba search elements --channel astrorama
 ```
 
-Alternatively, `mamba repoquery` may provide more information:
+</details>
+
+<details>
+<summary>With pixi</summary>
+
+```
+pixi search elements --channel astrorama
+```
+
+</details>
+
+<details>
+<summary>With mamba repoquery, which may provide more information</summary>
 
 ```
 # Search all versions available on your platform:
@@ -115,6 +157,8 @@ mamba repoquery whoneeds elements --channel astrorama
 # List dependencies of `elements`:
 mamba repoquery depends elements --channel astrorama
 ```
+
+</details>
 
 
 
